@@ -38,9 +38,8 @@ pivot = pd.pivot_table(
     df, index="transaction_date", columns="store", values="amount", aggfunc="sum"
 )
 
-# Resample to end of month and assign an index name
+# Resample to end of month
 summary = pivot.resample("ME").sum()
-summary.index.name = "Month"
 
 # Sort columns by total revenue
 summary = summary.loc[:, summary.sum().sort_values().index]
@@ -49,6 +48,7 @@ summary = summary.loc[:, summary.sum().sort_values().index]
 summary["Total"] = summary.sum(axis=1)
 total_row = pd.DataFrame([summary.sum(axis=0)], index=["Total"])
 summary = pd.concat([summary, total_row])
+summary.index.name = "Month"
 
 #### Write summary report to Excel file ####
 
